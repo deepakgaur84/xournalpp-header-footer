@@ -46,10 +46,25 @@ A black command window may appear behind the settings window. Leave it open.
 - Press **Ctrl+Alt+S**, or choose **Plugin > Save with header and footer**.
 - For a toolbar button: **View > Toolbars > Customize**, then drag the plugin's save button onto a toolbar.
 
+## Make Ctrl+S apply them too (optional)
+
+Xournal++ cannot tell a plugin that a save happened, so this small script redirects Ctrl+S to
+"Save with header and footer". It only affects Xournal++.
+
+1. Check that **Ctrl+Alt+S** works in Xournal++ first.
+2. Install **AutoHotkey v2** from https://www.autohotkey.com.
+3. Double-click `CtrlS-HeaderFooter.ahk`.
+4. To start it with Windows, press **Windows + R**, type `shell:startup` and copy the file into that folder.
+
+To stop it, right-click the AutoHotkey icon near the clock and choose **Exit**.
+
+To cover the toolbar too, use **View > Toolbars > Customize** to replace the normal Save button with the
+plugin's save button.
+
 ## Limitations
 
-- Plain Ctrl+S, the normal Save button and autosave do not update headers, because Xournal++ 1.3.8
-  gives plugins no way to detect a save.
+- The normal Save button, **File > Save** and autosave do not update headers, because Xournal++ 1.3.8
+  gives plugins no way to detect a save. Ctrl+S only does with the script above.
 - Settings are shared by all notebooks, not stored per notebook.
 - On a new notebook, `{filename}` shows "Untitled" on the first save. Save again after naming it.
 - Headers and footers are on their own layer, "Header and Footer". Do not put other content on it,
@@ -71,3 +86,4 @@ check only and has not yet been confirmed on Windows.
 | `HeaderFooter/plugin.ini` | plugin details |
 | `HeaderFooter/main.lua` | menu commands and page layout |
 | `HeaderFooter/dialog.ps1` | Windows settings window |
+| `CtrlS-HeaderFooter.ahk` | optional Ctrl+S redirect |
