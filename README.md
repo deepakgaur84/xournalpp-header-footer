@@ -46,10 +46,18 @@ A black command window may appear behind the settings window. Leave it open.
 - Press **Ctrl+Alt+S**, or choose **Plugin > Save with header and footer**.
 - For a toolbar button: **View > Toolbars > Customize**, then drag the plugin's save button onto a toolbar.
 
-## Make Ctrl+S apply them too (optional)
+## Apply on Ctrl+S and on close (optional)
 
-Xournal++ cannot tell a plugin that a save happened, so this small script redirects Ctrl+S to
-"Save with header and footer". It only affects Xournal++.
+Xournal++ cannot tell a plugin that a notebook is being saved or closed, so this small script does it.
+It only affects Xournal++.
+
+| Action | What happens |
+|--------|--------------|
+| Ctrl+S | headers and footers are applied, then the notebook is saved |
+| Close button, Alt+F4, Ctrl+Q | the same, then Xournal++ closes |
+
+**Closing this way always saves**, including changes you might have wanted to discard. A notebook that has
+never been saved closes as usual, without headers being applied.
 
 1. Check that **Ctrl+Alt+S** works in Xournal++ first.
 2. Install **AutoHotkey v2** from https://www.autohotkey.com.
@@ -58,13 +66,11 @@ Xournal++ cannot tell a plugin that a save happened, so this small script redire
 
 To stop it, right-click the AutoHotkey icon near the clock and choose **Exit**.
 
-To cover the toolbar too, use **View > Toolbars > Customize** to replace the normal Save button with the
-plugin's save button.
-
 ## Limitations
 
 - The normal Save button, **File > Save** and autosave do not update headers, because Xournal++ 1.3.8
-  gives plugins no way to detect a save. Ctrl+S only does with the script above.
+  gives plugins no way to detect a save or close. The script above covers Ctrl+S and closing only.
+- Closing from the taskbar or **File > Quit** does not apply them.
 - Settings are shared by all notebooks, not stored per notebook.
 - On a new notebook, `{filename}` shows "Untitled" on the first save. Save again after naming it.
 - Headers and footers are on their own layer, "Header and Footer". Do not put other content on it,
@@ -86,4 +92,4 @@ check only and has not yet been confirmed on Windows.
 | `HeaderFooter/plugin.ini` | plugin details |
 | `HeaderFooter/main.lua` | menu commands and page layout |
 | `HeaderFooter/dialog.ps1` | Windows settings window |
-| `CtrlS-HeaderFooter.ahk` | optional Ctrl+S redirect |
+| `CtrlS-HeaderFooter.ahk` | optional: apply on Ctrl+S and on close |
